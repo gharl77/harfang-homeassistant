@@ -1,0 +1,50 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  python:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Syntax
+        run: python -m compileall -q custom_components
+      - name: JSON
+        run: |
+          for f in hacs.json custom_components/harfang/manifest.json custom_components/harfang/strings.json custom_components/harfang/translations/*.json; do
+            python -m json.tool "$f" > /dev/null || exit 1
+          done
+      - name: Translations match
+        run: |
+          python - <<'EOF'
+          import json
+          def keys(d, p=""):
+              out = set()
+              for k, v in d.items():
+                  out |= keys(v, p + k + ".") if isinstance(v, dict) else {p + k}
+              return out
+          base = keys(json.load(open("custom_components/harfang/strings.json")))
+          for lang in ("en", "fr"):
+              other = keys(json.load(open(f"custom_components/harfang/translations/{lang}.json")))
+              assert other == base, (lang, sorted(base ^ other))
+          print("ok")
+          EOF

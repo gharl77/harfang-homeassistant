@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Harfang",
+        "description": "In Harfang, open **Settings → Home Assistant** and click **Create a token**, then paste it here.",
+        "data": {
+          "url": "Harfang's address",
+          "api_token": "Token"
+        },
+        "data_description": {
+          "url": "The address you open Harfang at, such as https://mail.example.com. If Home Assistant cannot reach it (a Tailscale address, another network), Harfang's address on your local network with its port, such as http://192.0.2.20:8780.",
+          "api_token": "Made in Harfang: Settings → Home Assistant. It starts with hf_ and only allows reading these figures."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New Harfang token",
+        "description": "Harfang at {url} refused the token: it was replaced or removed. In Harfang, Settings → Home Assistant, create a token and paste it here.",
+        "data": {
+          "api_token": "Token"
+        },
+        "data_description": {
+          "api_token": "Made in Harfang: Settings → Home Assistant. It starts with hf_ and only allows reading these figures."
+        }
+      },
+      "reconfigure": {
+        "title": "Harfang",
+        "data": {
+          "url": "Harfang's address",
+          "api_token": "Token"
+        },
+        "data_description": {
+          "url": "The address you open Harfang at, such as https://mail.example.com. If Home Assistant cannot reach it (a Tailscale address, another network), Harfang's address on your local network with its port, such as http://192.0.2.20:8780.",
+          "api_token": "Made in Harfang: Settings → Home Assistant. It starts with hf_ and only allows reading these figures."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an address that starts with http:// or https://.",
+      "invalid_token": "A Harfang token starts with hf_ and has 46 characters.",
+      "token_refused": "Harfang refused this token. Create a new one in Harfang, Settings → Home Assistant.",
+      "cannot_connect": "Harfang cannot be reached at this address, or it is older than 2026.12.10. Try its address on your local network."
+    },
+    "abort": {
+      "already_configured": "This Harfang is already added with this token.",
+      "reauth_successful": "The new token works.",
+      "reconfigure_successful": "Harfang is updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "Unread emails"
+      },
+      "followed_unread": {
+        "name": "Unread from followed senders"
+      },
+      "events_today": {
+        "name": "Events today"
+      },
+      "next_event": {
+        "name": "Next event"
+      },
+      "tasks_due": {
+        "name": "Tasks due"
+      },
+      "tasks_late": {
+        "name": "Overdue tasks"
+      },
+      "todos_due": {
+        "name": "To-do emails"
+      },
+      "nudges": {
+        "name": "Follow-ups"
+      },
+      "accounts_not_listening": {
+        "name": "Accounts not listened to"
+      },
+      "updated": {
+        "name": "Day read at"
+      }
+    }
+  },
+  "exceptions": {
+    "token_refused": {
+      "message": "Harfang refused the token: create a new one in Harfang, Settings → Home Assistant."
+    },
+    "cannot_read": {
+      "message": "Harfang could not be read: {error}"
+    }
+  }
+}

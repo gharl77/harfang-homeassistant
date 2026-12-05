@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Harfang",
+        "description": "Dans Harfang, ouvrez **Paramètres → Home Assistant** et cliquez sur **Créer un jeton**, puis collez-le ici.",
+        "data": {
+          "url": "Adresse de Harfang",
+          "api_token": "Jeton"
+        },
+        "data_description": {
+          "url": "L'adresse où vous ouvrez Harfang, comme https://courriel.exemple.com. Si Home Assistant ne la joint pas (une adresse Tailscale, un autre réseau), l'adresse de Harfang sur votre réseau local avec son port, comme http://192.0.2.20:8780.",
+          "api_token": "Créé dans Harfang : Paramètres → Home Assistant. Il commence par hf_ et ne permet que de lire ces chiffres."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveau jeton Harfang",
+        "description": "Harfang, à {url}, a refusé le jeton : il a été remplacé ou retiré. Dans Harfang, Paramètres → Home Assistant, créez un jeton et collez-le ici.",
+        "data": {
+          "api_token": "Jeton"
+        },
+        "data_description": {
+          "api_token": "Créé dans Harfang : Paramètres → Home Assistant. Il commence par hf_ et ne permet que de lire ces chiffres."
+        }
+      },
+      "reconfigure": {
+        "title": "Harfang",
+        "data": {
+          "url": "Adresse de Harfang",
+          "api_token": "Jeton"
+        },
+        "data_description": {
+          "url": "L'adresse où vous ouvrez Harfang, comme https://courriel.exemple.com. Si Home Assistant ne la joint pas (une adresse Tailscale, un autre réseau), l'adresse de Harfang sur votre réseau local avec son port, comme http://192.0.2.20:8780.",
+          "api_token": "Créé dans Harfang : Paramètres → Home Assistant. Il commence par hf_ et ne permet que de lire ces chiffres."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Entrez une adresse qui commence par http:// ou https://.",
+      "invalid_token": "Un jeton Harfang commence par hf_ et compte 46 caractères.",
+      "token_refused": "Harfang refuse ce jeton. Créez-en un nouveau dans Harfang, Paramètres → Home Assistant.",
+      "cannot_connect": "Harfang ne répond pas à cette adresse, ou sa version est plus ancienne que 2026.12.10. Essayez son adresse sur votre réseau local."
+    },
+    "abort": {
+      "already_configured": "Ce Harfang est déjà ajouté avec ce jeton.",
+      "reauth_successful": "Le nouveau jeton fonctionne.",
+      "reconfigure_successful": "Harfang est mis à jour."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "Courriels non lus"
+      },
+      "followed_unread": {
+        "name": "Non lus des expéditeurs suivis"
+      },
+      "events_today": {
+        "name": "Événements aujourd'hui"
+      },
+      "next_event": {
+        "name": "Prochain événement"
+      },
+      "tasks_due": {
+        "name": "Tâches dues"
+      },
+      "tasks_late": {
+        "name": "Tâches en retard"
+      },
+      "todos_due": {
+        "name": "Messages à faire"
+      },
+      "nudges": {
+        "name": "Relances"
+      },
+      "accounts_not_listening": {
+        "name": "Comptes pas à l'écoute"
+      },
+      "updated": {
+        "name": "Journée lue à"
+      }
+    }
+  },
+  "exceptions": {
+    "token_refused": {
+      "message": "Harfang a refusé le jeton : créez-en un nouveau dans Harfang, Paramètres → Home Assistant."
+    },
+    "cannot_read": {
+      "message": "Harfang n'a pas pu être lu : {error}"
+    }
+  }
+}
