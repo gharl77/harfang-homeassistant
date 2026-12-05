@@ -32,7 +32,7 @@ def normalize_url(text: str) -> str | None:
         url = URL(value)
     except ValueError:
         return None
-    if url.scheme not in ("http", "https") or not url.host or url.query_string or url.fragment:
+    if url.scheme not in ("http", "https") or not url.host or url.path not in ("", "/") or url.query_string or url.fragment:
         return None
     return value
 
