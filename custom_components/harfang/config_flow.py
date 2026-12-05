@@ -16,6 +16,9 @@ from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, Tex
 from .api import HarfangAuthError, HarfangClient, HarfangError, normalize_url
 from .const import DOMAIN, LOGGER, TOKEN_RE
 
+# Examples shown under the address field (Home Assistant wants addresses out of the translated texts).
+EXAMPLES = {"public": "https://mail.example.com", "local": "http://192.0.2.20:8780"}
+
 URL_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.URL))
 TOKEN_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
@@ -58,6 +61,7 @@ class HarfangConfigFlow(ConfigFlow, domain=DOMAIN):
                     return self.async_create_entry(title=f"Harfang ({URL(url).host})", data={CONF_URL: url, CONF_API_TOKEN: token})
         return self.async_show_form(
             step_id="user",
+            description_placeholders=EXAMPLES,
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input),
             errors=errors,
         )
@@ -96,6 +100,7 @@ class HarfangConfigFlow(ConfigFlow, domain=DOMAIN):
                     return self.async_update_reload_and_abort(entry, data_updates={CONF_URL: url, CONF_API_TOKEN: token})
         return self.async_show_form(
             step_id="reconfigure",
+            description_placeholders=EXAMPLES,
             data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input or {CONF_URL: entry.data[CONF_URL]}),
             errors=errors,
         )

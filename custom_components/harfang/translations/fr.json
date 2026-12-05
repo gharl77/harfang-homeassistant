@@ -9,7 +9,7 @@
           "api_token": "Jeton"
         },
         "data_description": {
-          "url": "L'adresse où vous ouvrez Harfang, comme https://courriel.exemple.com. Si Home Assistant ne la joint pas (une adresse Tailscale, un autre réseau), l'adresse de Harfang sur votre réseau local avec son port, comme http://192.0.2.20:8780.",
+          "url": "L'adresse où vous ouvrez Harfang, comme {public}. Si Home Assistant ne la joint pas (une adresse Tailscale, un autre réseau), l'adresse de Harfang sur votre réseau local avec son port, comme {local}.",
           "api_token": "Créé dans Harfang : Paramètres → Home Assistant. Il commence par hf_ et ne permet que de lire ces chiffres."
         }
       },
@@ -30,13 +30,13 @@
           "api_token": "Jeton"
         },
         "data_description": {
-          "url": "L'adresse où vous ouvrez Harfang, comme https://courriel.exemple.com. Si Home Assistant ne la joint pas (une adresse Tailscale, un autre réseau), l'adresse de Harfang sur votre réseau local avec son port, comme http://192.0.2.20:8780.",
+          "url": "L'adresse où vous ouvrez Harfang, comme {public}. Si Home Assistant ne la joint pas (une adresse Tailscale, un autre réseau), l'adresse de Harfang sur votre réseau local avec son port, comme {local}.",
           "api_token": "Créé dans Harfang : Paramètres → Home Assistant. Il commence par hf_ et ne permet que de lire ces chiffres."
         }
       }
     },
     "error": {
-      "invalid_url": "Entrez une adresse qui commence par http:// ou https://.",
+      "invalid_url": "Entrez une adresse web (http ou https), sans rien après le port.",
       "invalid_token": "Un jeton Harfang commence par hf_ et compte 46 caractères.",
       "token_refused": "Harfang refuse ce jeton. Créez-en un nouveau dans Harfang, Paramètres → Home Assistant.",
       "cannot_connect": "Harfang ne répond pas à cette adresse, ou sa version est plus ancienne que 2026.12.10. Essayez son adresse sur votre réseau local."

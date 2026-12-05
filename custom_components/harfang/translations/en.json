@@ -9,7 +9,7 @@
           "api_token": "Token"
         },
         "data_description": {
-          "url": "The address you open Harfang at, such as https://mail.example.com. If Home Assistant cannot reach it (a Tailscale address, another network), Harfang's address on your local network with its port, such as http://192.0.2.20:8780.",
+          "url": "The address you open Harfang at, such as {public}. If Home Assistant cannot reach it (a Tailscale address, another network), Harfang's address on your local network with its port, such as {local}.",
           "api_token": "Made in Harfang: Settings → Home Assistant. It starts with hf_ and only allows reading these figures."
         }
       },
@@ -30,13 +30,13 @@
           "api_token": "Token"
         },
         "data_description": {
-          "url": "The address you open Harfang at, such as https://mail.example.com. If Home Assistant cannot reach it (a Tailscale address, another network), Harfang's address on your local network with its port, such as http://192.0.2.20:8780.",
+          "url": "The address you open Harfang at, such as {public}. If Home Assistant cannot reach it (a Tailscale address, another network), Harfang's address on your local network with its port, such as {local}.",
           "api_token": "Made in Harfang: Settings → Home Assistant. It starts with hf_ and only allows reading these figures."
         }
       }
     },
     "error": {
-      "invalid_url": "Enter an address that starts with http:// or https://.",
+      "invalid_url": "Enter a web address (http or https), without anything after the port.",
       "invalid_token": "A Harfang token starts with hf_ and has 46 characters.",
       "token_refused": "Harfang refused this token. Create a new one in Harfang, Settings → Home Assistant.",
       "cannot_connect": "Harfang cannot be reached at this address, or it is older than 2026.12.10. Try its address on your local network."
