@@ -23,15 +23,22 @@ PARALLEL_UPDATES = 0
 
 
 def _when(text: Any) -> datetime | None:
-    return dt_util.parse_datetime(text) if isinstance(text, str) else None
+    # A timestamp sensor needs a time zone: a time without one is not shown rather than failing.
+    when = dt_util.parse_datetime(text) if isinstance(text, str) else None
+    return when if when is not None and when.tzinfo is not None else None
 
 
 def _count(key: str) -> Callable[[dict[str, Any]], Any]:
-    return lambda d: d.get(key) if isinstance(d.get(key), int) else None
+    return lambda d: d.get(key) if isinstance(d.get(key), int) and not isinstance(d.get(key), bool) else None
+
+
+def _event(d: dict[str, Any]) -> dict[str, Any]:
+    ev = d.get("next_event")
+    return ev if isinstance(ev, dict) else {}
 
 
 def _next_event_attrs(d: dict[str, Any]) -> dict[str, Any]:
-    ev = d.get("next_event") or {}
+    ev = _event(d)
     return {k: v for k, v in (("end", ev.get("end")), ("title", ev.get("title"))) if v is not None}
 
 
@@ -59,14 +66,14 @@ SENSORS: tuple[HarfangSensorDescription, ...] = (
         translation_key="followed_unread",
         **COUNT,
         value_fn=_count("followed_unread"),
-        attrs_fn=lambda d: {"latest": d["followed_latest"]} if d.get("followed_latest") else {},
+        attrs_fn=lambda d: {"latest": d["followed_latest"]} if isinstance(d.get("followed_latest"), dict) else {},
     ),
     HarfangSensorDescription(key="events_today", translation_key="events_today", **COUNT, value_fn=_count("events_today")),
     HarfangSensorDescription(
         key="next_event",
         translation_key="next_event",
         device_class=SensorDeviceClass.TIMESTAMP,
-        value_fn=lambda d: _when((d.get("next_event") or {}).get("start")),
+        value_fn=lambda d: _when(_event(d).get("start")),
         attrs_fn=_next_event_attrs,
     ),
     HarfangSensorDescription(key="tasks_due", translation_key="tasks_due", **COUNT, value_fn=_count("tasks_due")),
@@ -99,6 +106,8 @@ class HarfangSensor(CoordinatorEntity[HarfangCoordinator], SensorEntity):
     """A figure from Harfang."""
 
     _attr_has_entity_name = True
+    # Who wrote, the subjects and event titles stay out of the recorder: Home Assistant would keep them in its history for good.
+    _unrecorded_attributes = frozenset({"accounts", "latest", "title"})
     entity_description: HarfangSensorDescription
 
     def __init__(self, coordinator: HarfangCoordinator, description: HarfangSensorDescription) -> None:

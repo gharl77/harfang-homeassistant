@@ -95,6 +95,10 @@ class HarfangConfigFlow(ConfigFlow, domain=DOMAIN):
             if url is None:
                 errors[CONF_URL] = "invalid_url"
             else:
+                # The same Harfang with the same token as another entry: that would be the same person twice.
+                for other in self._async_current_entries(include_ignore=False):
+                    if other.entry_id != entry.entry_id and other.data.get(CONF_URL) == url and other.data.get(CONF_API_TOKEN) == token:
+                        return self.async_abort(reason="already_configured")
                 errors = await self._check(url, token)
                 if not errors:
                     return self.async_update_reload_and_abort(entry, data_updates={CONF_URL: url, CONF_API_TOKEN: token})

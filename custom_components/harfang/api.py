@@ -24,7 +24,7 @@ def normalize_url(text: str) -> str | None:
 
     Accepts what people paste: a trailing slash, or the full endpoint address.
     """
-    value = (text or "").strip()
+    value = (text or "").strip().rstrip("/")
     if value.endswith(PATH):
         value = value[: -len(PATH)]
     value = value.rstrip("/")
@@ -33,6 +33,9 @@ def normalize_url(text: str) -> str | None:
     except ValueError:
         return None
     if url.scheme not in ("http", "https") or not url.host or url.path not in ("", "/") or url.query_string or url.fragment:
+        return None
+    # A name and password in the address would be kept in the entry and shown as the device's link.
+    if url.user or url.password:
         return None
     return value
 
@@ -52,7 +55,11 @@ class HarfangClient:
                 self._url,
                 headers={"Authorization": f"Bearer {self._token}", "Accept": "application/json"},
                 timeout=aiohttp.ClientTimeout(total=TIMEOUT),
+                # A redirect would drop the token on the way (http to https, another name): say so instead.
+                allow_redirects=False,
             ) as resp:
+                if 300 <= resp.status < 400:
+                    raise HarfangError(f"redirected to {resp.headers.get('Location', '?')}: use Harfang's final address")
                 if resp.status == 401:
                     raise HarfangAuthError("token refused")
                 if resp.status == 404:
